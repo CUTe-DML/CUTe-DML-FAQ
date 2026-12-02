@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中國科大 行銷與流通管理系｜升學 FAQ</title>
+  <meta name="description" content="給高三同學與家長：中國科技大學與行銷與流通管理系的招生、學費、課程、實習、就業、交通與住宿常見問題解答。">
+  <meta name="theme-color" content="#0b5394">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="中國科大 行銷與流通管理系｜升學 FAQ">
+  <meta property="og:description" content="招生管道、學費、課程、實習、就業、交通與住宿一次看懂。">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#list">跳到問答內容</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="school">中國科技大學</p>
+      <h1 id="heading">行銷與流通管理系 升學 FAQ</h1>
+      <p class="sub" id="sub">給高三同學與家長的常見問題解答</p>
+      <p class="updated">資料更新：<time id="updated" datetime="2026-12-02">2026-12-02</time></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="notice" role="note" id="notice"></div>
+
+    <section class="toolbar" aria-label="搜尋與篩選">
+      <div class="search">
+        <label for="q" class="sr">搜尋問題</label>
+        <input id="q" type="search" placeholder="搜尋：學費、實習、宿舍、統測…" aria-keyshortcuts="/" autocomplete="off" enterkeyhint="search">
+        <button type="button" id="clear" class="icon-btn" aria-label="清除搜尋" hidden>✕</button>
+      </div>
+
+      <div class="row">
+        <div class="seg" role="radiogroup" aria-label="我是">
+          <button type="button" role="radio" aria-checked="true" data-aud="all" class="on">全部</button>
+          <button type="button" role="radio" aria-checked="false" data-aud="s">我是同學</button>
+          <button type="button" role="radio" aria-checked="false" data-aud="p">我是家長</button>
+        </div>
+        <div class="tools">
+          <button type="button" id="expand" class="ghost">全部展開</button>
+          <button type="button" id="collapse" class="ghost">全部收合</button>
+        </div>
+      </div>
+
+      <nav class="chips" id="chips" aria-label="問題分類"></nav>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="list" class="list" aria-label="常見問題"></section>
+
+    <section id="empty" class="empty" hidden>
+      <h2>找不到相關問題</h2>
+      <p>試試更短的關鍵字、換個說法，或直接聯絡我們：</p>
+      <div id="empty-contacts"></div>
+    </section>
+
+    <section class="links" aria-labelledby="links-h">
+      <h2 id="links-h">常用連結</h2>
+      <ul id="links"></ul>
+    </section>
+
+    <section class="contacts" aria-labelledby="contacts-h">
+      <h2 id="contacts-h">聯絡我們</h2>
+      <div class="cards" id="contacts"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p id="footer"></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="wrap" style="padding:1rem">
+      <p>此 FAQ 需要啟用 JavaScript 才能顯示。請改為前往
+        <a href="https://dml.gm.cute.edu.tw/">行銷與流通管理系系網</a> 或
+        <a href="https://recruit.cute.edu.tw/">招生中心</a> 查詢。</p>
+    </div>
+  </noscript>
+
+  <script src="data/faq-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
