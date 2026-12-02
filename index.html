@@ -46,7 +46,13 @@
         </div>
       </div>
 
-      <nav class="chips" id="chips" aria-label="問題分類"></nav>
+      <div class="catsel">
+        <label for="cat">問題分類</label>
+        <div class="selwrap">
+          <select id="cat" aria-label="問題分類"></select>
+          <svg class="selcaret" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
     </section>
 
     <p id="status" class="status" role="status" aria-live="polite"></p>

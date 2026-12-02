@@ -173,21 +173,26 @@
   var listEl = $("#list");
   D.items.forEach(function (it) { nodes[it.id] = renderItem(it); listEl.appendChild(nodes[it.id]); });
 
-  function renderChips() {
-    var host = $("#chips");
-    host.textContent = "";
+  /* 問題分類：下拉式選單（選項只建立一次，之後僅更新各分類的題數） */
+  var catSel = $("#cat");
+  var catOpts = {};
+  function mkOpt(id, label) {
+    var o = el("option", { value: id });
+    o.textContent = label;
+    catSel.appendChild(o);
+    catOpts[id] = { node: o, label: label };
+  }
+  mkOpt("all", "全部");
+  D.categories.forEach(function (c) { mkOpt(c.id, c.icon + " " + c.name); });
+  catSel.addEventListener("change", function () { state.cat = catSel.value; apply(); });
+
+  function renderCats() {
     var all = D.items.filter(function (it) { return matches(it, true); });
-    function mk(id, label, n) {
-      var b = el("button", { type: "button", class: "chip" + (n === 0 ? " zero" : ""), "aria-pressed": String(state.cat === id) });
-      b.appendChild(document.createTextNode(label));
-      b.appendChild(el("span", { class: "n", text: String(n) }));
-      b.addEventListener("click", function () { state.cat = id; apply(); });
-      host.appendChild(b);
-    }
-    mk("all", "全部", all.length);
-    D.categories.forEach(function (c) {
-      mk(c.id, c.icon + " " + c.name, all.filter(function (it) { return it.cat === c.id; }).length);
+    Object.keys(catOpts).forEach(function (id) {
+      var n = id === "all" ? all.length : all.filter(function (it) { return it.cat === id; }).length;
+      catOpts[id].node.textContent = catOpts[id].label + "（" + n + "）";
     });
+    catSel.value = state.cat;
   }
 
   function apply() {
@@ -197,7 +202,7 @@
       nodes[it.id].hidden = !ok;
       if (ok) shown++;
     });
-    renderChips();
+    renderCats();
     $("#clear").hidden = !state.q;
     $("#empty").hidden = shown !== 0;
     var parts = [];
